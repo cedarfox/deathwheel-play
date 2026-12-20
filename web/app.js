@@ -1,0 +1,67 @@
+/* Foxware browser frontend, December 2026. SPDX-License-Identifier: GPL-3.0-only */
+const $=id=>document.getElementById(id),STORE='foxware.deathwheel.browser.v1.saves';
+let worker,kind=0,running=false,saveSize=0,slots=[],history=[],historyIndex=0;
+function notify(text){$('status').textContent=text;}
+function fail(error){$('error').textContent=String(error.message||error);}
+function readSaves(){try{const data=JSON.parse(localStorage.getItem(STORE)||'[]'),used=new Set();if(!Array.isArray(data)||data.length>10)throw Error('Invalid save list');for(const s of data){if(!Number.isInteger(s.slot)||s.slot<0||s.slot>9||used.has(s.slot)||!Array.isArray(s.bytes)||!s.bytes.length||s.bytes.length>4096||s.bytes.some(n=>!Number.isInteger(n)||n<0||n>255))throw Error('Invalid saved slot');used.add(s.slot);}return data;}catch(error){fail('Saved slots could not be read. Existing storage has not been changed. Back up browser data before proceeding.');return null;}}
+function buttons(){for(const id of ['command','enter','save'])$(id).disabled=!kind;$('save').disabled=kind!==2;$('restart').disabled=!worker;$('export').disabled=!slots.length;document.querySelectorAll('[data-command]').forEach(b=>b.disabled=kind!==2);}
+function submit(text){
+  if(!kind)return;const mode=kind;kind=0;buttons();
+  if(mode===2&&text.trim()){history.push(text);history=history.slice(-100);historyIndex=history.length;}
+  $('command').value='';worker.postMessage({type:'input',text});
+}
+function updateSaves(saved){
+  slots=saved;$('export').disabled=!slots.length;
+  try{localStorage.setItem(STORE,JSON.stringify(slots));}catch(error){fail('Browser save storage is unavailable. Use Back up saves to keep a downloaded copy.');}
+}
+function start(){
+  const saved=readSaves();if(saved===null)return;
+  worker?.terminate();kind=0;running=true;$('error').textContent='';$('choices').replaceChildren();$('start').disabled=true;notify('Loading the built-in interpreter…');buttons();
+  worker=new Worker('./engine-worker.js',{type:'module'});
+  worker.onerror=error=>{running=false;kind=0;buttons();fail(error.message||'The interpreter could not start. Reload this page and try again.');$('start').disabled=false;};
+  worker.onmessage=({data})=>{
+    if(data.type==='error'){kind=0;running=false;buttons();fail(data.message);$('start').disabled=false;return;}
+    if(!['prompt','ended'].includes(data.type))return;
+    $('room').textContent=data.windows[1];$('story').textContent=data.windows[0];$('story').scrollTop=$('story').scrollHeight;
+    if(data.saveSize)saveSize=data.saveSize;updateSaves(data.saves);
+    kind=data.type==='prompt'?data.kind:0;running=data.type==='prompt';$('choices').replaceChildren();buttons();
+    notify(kind===1?'Press a key or use a prompt button.':kind===2?'Type a command and press Enter.':'The interpreter has stopped. Use Restart / Restore to play again.');
+    if(kind===1){
+      const text=data.windows[0];
+      let choices=/save game to load|save slot/i.test(text.slice(-450))?Array.from({length:10},(_,n)=>String(n)):/restore a previously saved game/i.test(text.slice(-180))?['Y','N']:['Enter'];
+      if(choices.length===10)choices.push('Escape');
+      for(const key of choices){const b=document.createElement('button');b.textContent=key==='Escape'?'Esc — cancel':key;b.onclick=()=>submit(key);$('choices').append(b);}
+    }
+    if(kind)$('command').focus({preventScroll:true});else $('restart').focus({preventScroll:true});
+  };
+  worker.postMessage({type:'start',saves:saved});
+}
+$('start').onclick=start;
+$('restart').onclick=()=>{if(!running||confirm('Restart Death Wheel? Unsaved progress will be lost. Saved slots are kept.'))start();};
+$('save').onclick=()=>submit('SAVE GAME');
+$('commandForm').onsubmit=event=>{event.preventDefault();submit(kind===1?'Enter':$('command').value);};
+$('command').onkeydown=event=>{
+  if(event.ctrlKey||event.altKey||event.metaKey||event.isComposing||event.repeat)return;
+  if(kind===1&&(event.key.length===1||['Enter','Escape'].includes(event.key))){event.preventDefault();submit(event.key);return;}
+  if(kind===2&&['ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();historyIndex=Math.max(0,Math.min(history.length,historyIndex+(event.key==='ArrowUp'?-1:1)));$('command').value=history[historyIndex]||'';}
+};
+document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>submit(b.dataset.command));
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('monitor').requestFullscreen();}catch(error){fail('Full screen is unavailable. Use your browser’s full-screen option.');}};
+$('export').onclick=()=>{
+  const data={format:'foxware.deathwheel.saves',version:1,game:'5806710331461283dd7373994bbf7c9e19b37216e06276df7e80ecf839ee5563',slots};
+  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.href=url;link.download='Death-Wheel-save-slots.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('import').onchange=async()=>{
+  try{
+    const file=$('import').files[0];if(!file)return;if(file.size>100000)throw Error('Save backup is too large.');
+    const data=JSON.parse(await file.text()),incoming=data.slots;
+    if(data.format!=='foxware.deathwheel.saves'||data.version!==1||data.game!=='5806710331461283dd7373994bbf7c9e19b37216e06276df7e80ecf839ee5563'||!Array.isArray(incoming)||incoming.length>10)throw Error('Not a Death Wheel browser save backup.');
+    if(!saveSize)throw Error('Start the interpreter once before importing saves.');
+    const used=new Set();for(const s of incoming){if(!Number.isInteger(s.slot)||s.slot<0||s.slot>9||used.has(s.slot)||!Array.isArray(s.bytes)||s.bytes.length!==saveSize||s.bytes.some(n=>!Number.isInteger(n)||n<0||n>255))throw Error('Invalid saved slot; nothing was imported.');used.add(s.slot);}
+    const existing=readSaves();if(existing===null)return;
+    if(existing.some(s=>used.has(s.slot))&&!confirm('Replace occupied slots with the imported saves? Other saved slots will be kept.'))return;
+    if(running&&!confirm('Import saves and return to the restore prompt? Unsaved adventure progress will be lost. Saved slots not being replaced are kept.'))return;
+    updateSaves([...existing.filter(s=>!used.has(s.slot)),...incoming]);start();notify('Save slots imported. Continue through the title screen, choose Y, then select your slot.');
+  }catch(error){fail(error);}finally{$('import').value='';}
+};
+slots=readSaves()||[];buttons();

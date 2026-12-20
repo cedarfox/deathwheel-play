@@ -1,0 +1,64 @@
+# Death Wheel browser verification — December 20, 2026
+
+## Complete browser playthrough
+
+Played the original adventure in an isolated Chrome profile through its
+winning ending: the original game reports that the player has saved the
+inhabitants and Greenwheel. Normal commands solved the item, access,
+transport, computer and bomb puzzles. No game-data changes, debug commands,
+inventory gifts or game-state edits were used to reach that ending.
+Bunyon's built-in decompiler was used privately as a test-planning aid;
+this is verification of the game, not a claim to an unaided puzzle solution.
+The transcript and winning screenshot are retained in local test artifacts;
+spoiler-heavy command transcripts and decompiled game contents are not
+published with the site.
+
+An earlier exploratory run also exercised the original death ending when
+the player encountered an armed adversary. The interpreter stopped cleanly,
+and Restart / Restore remained available. Original danger, parser behavior,
+carried-item limit, time progression and flashlight limits are retained.
+
+## Repeatable browser checks
+
+24 checks pass each in installed Google Chrome and Microsoft Edge:
+
+- Original title, opening room, 1985 Foxware notice and starting inventory.
+- Commands, item acquisition, opening a container, travel and access badge.
+- SAVE GAME writes a slot; page reload and restore recover room/inventory.
+- Escape cancels save without changing the slot.
+- Downloaded save backups and validated import/restore.
+- Invalid import leaves existing saved slots unchanged.
+- Locally loaded TI pixel font; original Bunyon green/black palette.
+- No horizontal clipping at 1440x1000, 1280x720 and 390x844.
+- Author credits, instructions, review reference to PDF page 6.
+- Binary, original game, font, license, notices and matching source download.
+- No browser script errors or missing site assets.
+
+`tools/browser-check.py` runs these checks under a project-relative `/web/`
+URL, exercising the relative URLs required by GitHub Pages. Test profiles
+are isolated; no existing MythLegend or Death Wheel browser data is touched.
+`tools/playtest.py` is an interactive browser command driver for longer tests.
+The packaged original adventure file retains SHA-256
+`5806710331461283dd7373994bbf7c9e19b37216e06276df7e80ecf839ee5563`.
+
+## Source and historical reference
+
+Bunyon 0.5 upstream sources remain unchanged, with a new marked GPLv3
+browser frontend and worker. The WASI runtime's matching TypeScript source,
+licenses and build/version record are included. The font is unchanged and
+retains all original companion notices. No TI ROM, native Windows binary,
+private correspondence or magazine PDF is distributed.
+
+The WHTech public review PDF was retrieved and its sixth PDF page visually
+checked. The review begins in the lower left and continues in the upper
+right. It is the March–April 1986 Ryte Data issue, volume 1, numbers 10–11.
+The site links to that existing public archive with `#page=6` and credit.
+
+## Limits
+
+This verifies a complete winning route and common browser flows, not every
+possible command, puzzle route or historical TI hardware behavior. A phone
+viewport was tested in desktop browsers; physical mobile devices and Safari
+were not tested. Saved slots belong to a browser/site origin; native Windows
+save files are not compatible with the WebAssembly C structure layout.
+Public HTTPS checks are performed separately after publication.

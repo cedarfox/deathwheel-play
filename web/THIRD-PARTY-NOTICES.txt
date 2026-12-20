@@ -1,0 +1,56 @@
+DEATH WHEEL — SOFTWARE, FONT AND PRESERVATION NOTICES
+
+GAME
+Death Wheel by Harry James Fox. Copyright © 1985 Foxware.
+Preservation coordination: Mark Fox, his son.
+Unmodified original adventure data, recovered from GameBase TI-99/4A v3.03
+(2023): https://archive.org/details/GameBase_TI99-4A_v303_2023
+Separate game terms: GAME-LICENSE.txt. No magazine scans or TI ROMs bundled.
+
+BUNYON AND BROWSER ADAPTATION — GPL-3.0-only
+Bunyon v0.5 by Stuart George (Stu George), https://github.com/stu/bunyon
+Upstream commit: 16242b332408219990980135ba133862037d53ee.
+Original source and notices retained under source/upstream in the repository.
+License: vendor/BUNYON-GPL-3.0.txt.
+Browser frontend, WebAssembly input bridge and interface: Foxware, December
+2026; clearly identified adaptations under GPLv3, not an official Stu George
+release. Corresponding source, build instructions and scripts accompany
+the public repository and downloadable source bundle. The unchanged-game
+license does not restrict copying, modification or distribution of this
+GPL software. No warranty; see the full GPL notice and license.
+
+On December 15, 2026, Stu George also confirmed in an email to Mark Fox
+that he permits modification, distribution and packaging of any Bunyon
+version, expressly including 0.3 and 0.5. The private email is retained by
+the family; the public package uses the explicitly GPLv3-licensed 0.5
+source and preserves GPL obligations. No historical BSD license is claimed
+for 0.3, and no endorsement is implied.
+
+BROWSER WASI SHIM — MIT OR APACHE-2.0
+@bjorn3/browser_wasi_shim v0.4.2 by bjorn3 and contributors.
+https://github.com/bjorn3/browser_wasi_shim
+Unmodified browser runtime in vendor/wasi. Original license texts accompany
+it. Used under its MIT license; both upstream choices remain available.
+
+TI-99/4A PIXEL FONT — CC BY-SA 3.0
+"TI-99/4A" by sometimes99er, an unmodified recreation of the TI character
+style, created with FontStruct. Original font filename ti-99-4a.ttf; supplied
+as vendor/ti-font/ti99.ttf with identical font bytes and all companion text.
+https://fontstruct.com/fontstructions/show/920541/ti_99_4a
+Cloned by the same creator from "sometimesTI-99/4A":
+https://fontstruct.com/fontstructions/show/671876
+https://creativecommons.org/licenses/by-sa/3.0/
+FontStruct is copyright 2013–2026 Rob Meek. Its original readme and license
+are retained beside the font. The game license does not restrict the font.
+
+BUILD TOOLS
+Zig 0.15.2 and Binaryen 132.0.0 are development tools, not required to play.
+WebAssembly links WASI libc and compiler runtime supplied with Zig. Their
+applicable notices are in vendor/compiler-notices. Exact versions, downloads
+and build commands are documented in BUILD.md. No native Windows executable,
+installer, Windows Glk or other native runtime is included in this edition.
+
+SOURCE
+https://github.com/cedarfox/deathwheel-play
+This page includes a source download link. The full matching source is
+provided without a fee, including adaptation code and build scripts.

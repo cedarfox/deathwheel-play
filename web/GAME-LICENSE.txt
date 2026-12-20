@@ -1,0 +1,27 @@
+DEATH WHEEL — GAME LICENSE
+Game created by Harry James Fox. Copyright © 1985 Foxware.
+Originally released as Foxware Adventure #3 for the TI-99/4A.
+Permission recorded at the request of the Fox family, December 2026.
+
+You may play Death Wheel free of charge for personal, noncommercial use.
+You may make backups and share or host unchanged copies of the game for
+free, provided every copy retains Harry James Fox's author credit, the
+Copyright © 1985 Foxware notice, and this license.
+
+Commercial use, sale, charging for access or copies, and modification or
+distribution of modified game data require separate permission from the
+copyright holder. You may not claim authorship or remove required credits.
+All rights not expressly granted are reserved, subject to applicable law.
+
+This license applies to the original DEATHWHEEL adventure data and its
+game contents. It does not restrict the separately licensed Bunyon
+interpreter, browser adaptation, WASI runtime, font, or their source code.
+Those components retain their own licenses and recipients' rights.
+It grants no rights to third-party magazine scans, artwork, TI ROMs,
+or other material not included in the original game.
+
+To the extent permitted by law, the game is supplied as-is, without
+warranty. Keep your own backups of downloaded files and saved adventures.
+
+Original adventure-data SHA-256:
+5806710331461283dd7373994bbf7c9e19b37216e06276df7e80ecf839ee5563

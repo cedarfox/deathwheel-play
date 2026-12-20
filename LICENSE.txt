@@ -1,0 +1,15 @@
+This repository is a collection of separately licensed components.
+
+Death Wheel original game data: Copyright © 1985 Foxware; game by Harry
+James Fox. See web/GAME-LICENSE.txt for free play and unchanged free sharing
+and hosting with credits and copyright retained.
+
+Bunyon 0.5 and the browser adaptation/source/tools: GNU GPL version 3,
+SPDX GPL-3.0-only. Full text: web/vendor/BUNYON-GPL-3.0.txt.
+The GPL software may be modified and redistributed under its own terms.
+The game's unchanged-copy restriction does not apply to this software.
+
+WASI runtime: MIT OR Apache-2.0, with original notices in web/vendor/wasi.
+TI-99/4A font: CC BY-SA 3.0, with original notices in web/vendor/ti-font.
+Compiler runtime notices: web/vendor/compiler-notices.
+See web/THIRD-PARTY-NOTICES.txt for credits and exact component versions.

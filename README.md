@@ -1,0 +1,59 @@
+# Death Wheel — Foxware
+
+**Game by Harry James Fox. Copyright © 1985 Foxware.**
+
+Browser preservation edition of Foxware Adventure #3, coordinated by Mark
+Fox, Harry's son. The original TI-99/4A adventure data is unchanged. A built-in
+WebAssembly adaptation of **Stu George's Bunyon 0.5** interpreter runs it with
+a green screen and a licensed recreation of the TI-99/4A pixel font.
+
+The browser edition requires no Windows installer, signed executable, ROMs,
+GitHub login, or downloads from external runtime CDNs. It is an adventure
+interpreter rather than a complete TI hardware emulator.
+
+## Play
+
+The site is published from `web/` using GitHub Pages. Click **Start Death
+Wheel**, press Enter at the title screen, and answer N to start or Y to
+restore. Full command and save instructions are on the page.
+
+For a local copy, serve `web/` over HTTP using Python:
+
+```text
+python -m http.server 8099 --directory web --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8099/. Worker/modules and WebAssembly require an HTTP(S)
+server; directly opening `index.html` as a file is not supported.
+
+## Save games
+
+SAVE GAME writes a numbered slot, 0–9, to local browser storage for this site.
+Slots survive refresh/restart. Download a backup with **Back up saves** before
+clearing browser data or changing devices/sites; **Import saves** restores
+downloaded browser slots. Browser slots are separate from the native Windows
+build: C structure layouts differ, so native `.sav_N` files are not imported.
+
+## Credits and permission
+
+You may play free and share/host **unchanged game copies for free**, retaining
+Harry James Fox's author credit, © 1985 Foxware and the game license. Read
+[the game license](web/GAME-LICENSE.txt).
+
+Bunyon and this browser adaptation are **GPLv3**. Their modification and
+redistribution rights remain separate from the game-data restrictions.
+The complete upstream interpreter, browser frontend and build scripts are
+included. See [all component notices](web/THIRD-PARTY-NOTICES.txt) and
+[build instructions](BUILD.md). Stu George's separate December 15, 2026
+permission is summarized in the notices; private email is not published.
+
+This is not a re-release of recovered editable game source. The original
+adventure data, its credits and parser quirks are preserved. Original
+introduction-booklet illustrations have not been recovered. No third-party
+magazine scans or TI system/cartridge ROMs are included or relicensed.
+
+## Build and testing
+
+[BUILD.md](BUILD.md) documents matching source and build requirements.
+Playwright is an optional test dependency only. Test tools run against
+temporary browser profiles. See `docs/TEST-RESULTS.md` for actual tested scope.
