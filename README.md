@@ -2,6 +2,8 @@
 
 **Game by Harry James Fox. Copyright © 1985 Foxware.**
 
+**[Play Death Wheel in your browser](https://cedarfox.github.io/deathwheel-play/)**
+
 Browser preservation edition of Foxware Adventure #3, coordinated by Mark
 Fox, Harry's son. The original TI-99/4A adventure data is unchanged. A built-in
 WebAssembly adaptation of **Stu George's Bunyon 0.5** interpreter runs it with

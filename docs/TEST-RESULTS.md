@@ -2,7 +2,7 @@
 
 ## Complete browser playthrough
 
-Played the original adventure in an isolated Chrome profile through its
+Played 252 inputs in the original adventure in an isolated Chrome profile through its
 winning ending: the original game reports that the player has saved the
 inhabitants and Greenwheel. Normal commands solved the item, access,
 transport, computer and bomb puzzles. No game-data changes, debug commands,
