@@ -13,6 +13,13 @@ function fitTitle(){
   span.style.fontSize=pixels+'px';
 }
 function fitDisplay(){fitTitle();if(!titleText)$('story').scrollTop=0;}
+function formatWatchTime(text){
+  return text.replace(/(The time is\s*\.\.\.\s*)(\d{1,2})[ \t]+(\d{1,2})\b[ \t]*/gi,(match,label,hour,minute,offset,source)=>{
+    if(Number(hour)>23||Number(minute)>59)return match;
+    const next=source[offset+match.length];
+    return label+hour.padStart(2,'0')+':'+minute.padStart(2,'0')+(next&&next!=='\n'&&next!=='\r'?'\n':'');
+  });
+}
 function tiHistory(raw,normalPrompt){
   const chunks=raw.split(/(?=What shall I do\?)/i);
   let opening=chunks.shift()||'';
@@ -34,7 +41,7 @@ function showGameText(data){
     // game title's own lines and dot border without wrapping or scrolling.
     titleText=data.windows[0].replace(/^====\[ Bunyon[^\n]*\n/,'').replace(/^=+\[ PRESS ENTER \]=+\s*$/m,'').trimEnd();
     const span=document.createElement('span');span.textContent=titleText;$('story').replaceChildren(span);$('story').scrollTop=0;
-  }else{$('story').textContent=gameplay?tiHistory(data.windows[0],data.kind===2):data.windows[0];$('story').scrollTop=0;}
+  }else{$('story').textContent=formatWatchTime(gameplay?tiHistory(data.windows[0],data.kind===2):data.windows[0]);$('story').scrollTop=0;}
 }
 function notify(text){$('status').textContent=text;}
 function fail(error){$('error').textContent=String(error.message||error);}

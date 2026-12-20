@@ -101,3 +101,7 @@ TI lower-pane order: verified EXAMINE WATCH, W, EXAMINE LOCKER displays newest
 completed command first; current input sits between room and history. Startup
 restore instructions clear on entering play. Save/cancel/restore/import, resize,
 page/game-only and fullscreen-start checks remain covered.
+
+Watch display follow-up: READ WATCH now renders hours/minutes as HH:MM,
+including leading zeroes, and separates a following event onto a new line.
+Only browser presentation changes; the original game data and clock are unchanged.
