@@ -60,7 +60,7 @@ function start(){
   const saved=readSaves();if(saved===null)return;
   document.body.classList.add('session-started');document.body.classList.toggle('game-only',$('playView').value==='game');closeGameMenu();window.scrollTo(0,0);
   worker?.terminate();kind=0;running=true;$('error').textContent='';$('choices').replaceChildren();$('start').disabled=true;notify('Loading the built-in interpreter…');buttons();
-  worker=new Worker('./engine-worker.js',{type:'module'});
+  worker=new Worker('./engine-worker.js?v=clock-1',{type:'module'});
   worker.onerror=error=>{running=false;kind=0;buttons();fail(error.message||'The interpreter could not start. Reload this page and try again.');$('start').disabled=false;};
   worker.onmessage=({data})=>{
     if(data.type==='error'){kind=0;running=false;buttons();fail(data.message);$('start').disabled=false;return;}

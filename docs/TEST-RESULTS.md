@@ -109,3 +109,21 @@ Only browser presentation changes; the original game data and clock are unchange
 Guide revision: retains eight-hour sleep and limited flashlight-charge warnings,
 keeps capsule-car guidance, and uses command lists without puzzle locations or
 solutions. Browser checks verify those conditions and fresh-copy help links.
+
+## Clock correction — December 20, 2026
+
+The rebuilt WebAssembly passed 40 isolated clock scenarios: all 24 hours,
+sunset outdoors and in the six originally excluded rooms, midnight, dawn,
+and sleep across evening/midnight/morning. Assertions check exact hour/minute,
+night flag, shared route timer integrity, and the original wet-clothes sleep
+effect. A real day/night-dependent interaction was checked in both states.
+
+Chrome and Edge each passed all 56 browser checks on the final build, including
+save/restore, backups/import, input, help, display sizing, and fullscreen start.
+An unchanged save from the previous build (developer playthrough slot 7) was
+restored and its remaining route completed to the original victory, with no
+browser errors. This was a saved-game continuation, not a new full playthrough.
+All profiles and fixtures were isolated from the user's saved game.
+
+The game-file hash is still verified by packaging. See CLOCK-FIX.md for the
+three-rule correction and the limitation on hours already lost in old saves.

@@ -19,6 +19,12 @@ the public repository and downloadable source bundle. The unchanged-game
 license does not restrict copying, modification or distribution of this
 GPL software. No warranty; see the full GPL notice and license.
 
+Clock compatibility correction (Foxware, December 20, 2026): the browser
+build overrides three exact Death Wheel clock/sleep rule bodies to preserve
+the hour timer, handle midnight, and apply night consistently. The original
+adventure data and preserved upstream source files are unchanged. Matching
+source includes source/frontend/clock-fix.c and docs/CLOCK-FIX.md.
+
 On December 15, 2026, Stu George also confirmed in an email to Mark Fox
 that he permits modification, distribution and packaging of any Bunyon
 version, expressly including 0.3 and 0.5. The private email is retained by

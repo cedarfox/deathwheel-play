@@ -32,7 +32,7 @@ function run(){
   }
 }
 async function start(data){
-  const [module,game]=await Promise.all([fetch('./bunyon.wasm').then(r=>{if(!r.ok)throw Error('Interpreter download failed');return r.arrayBuffer();}),fetch('./game/DEATHWHEEL').then(r=>{if(!r.ok)throw Error('Game download failed');return r.arrayBuffer();})]);
+  const [module,game]=await Promise.all([fetch('./bunyon.wasm?v=clock-1',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Interpreter download failed');return r.arrayBuffer();}),fetch('./game/DEATHWHEEL').then(r=>{if(!r.ok)throw Error('Game download failed');return r.arrayBuffer();})]);
   files=new Map([['DEATHWHEEL',new File(new Uint8Array(game))]]);
   wasi=new WASI(['bunyon','DEATHWHEEL'],[],[new OpenFile(new File([])),ConsoleStdout.lineBuffered(text=>send('diagnostic',{text})),ConsoleStdout.lineBuffered(text=>send('diagnostic',{text})),new PreopenDirectory('.',files)]);
   instance=(await WebAssembly.instantiate(module,{wasi_snapshot_preview1:wasi.wasiImport,env:{dw_input:input,dw_put:(win,ptr,len)=>{windows[win]+=decoder.decode(memory().subarray(ptr,ptr+len));windows[win]=windows[win].slice(-60000);},dw_clear:win=>windows[win]=''}})).instance;

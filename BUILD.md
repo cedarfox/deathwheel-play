@@ -3,7 +3,9 @@
 This is a GPLv3 browser adaptation of Bunyon 0.5 by Stuart George. Upstream
 commit `16242b332408219990980135ba133862037d53ee` is retained in
 `source/upstream/`, with its license, manual, sources and original Makefile.
-The engine's adventure logic is unchanged. `source/frontend/browser.c` and
+The preserved upstream files are unchanged. The browser build corrects three
+Death Wheel clock rule bodies; see [the clock correction](docs/CLOCK-FIX.md).
+`source/frontend/browser.c` and
 the minimal `garglk/glk.h` supply the browser I/O interface. `web/` contains
 the matching worker/UI JavaScript and runtime modules.
 
@@ -28,7 +30,11 @@ python tools/build.py --zig PATH/TO/zig --binaryen PATH/TO/binaryen/bin/wasm-opt
 ```
 
 This compiles `main.c`, `rnd.c`, `msg.c`, `interp.c`, `debug.c`, and the new
-browser frontend using `zig cc -target wasm32-wasi -std=gnu11 -O2`. WASI libc
+browser frontend using `zig cc -target wasm32-wasi -std=gnu11 -O2`, together
+with `source/frontend/clock-fix.c`. The build creates a temporary
+copy of `interp.c` with a dispatch hook; it never edits the preserved upstream
+file. Only exact matches for the three documented clock rule bodies are handled.
+All other rule bodies use the original dispatch implementation. WASI libc
 is linked by Zig. It exports `dw_async_data` and `dw_save_size`, with a 256 KiB
 C stack. Binaryen's Asyncify pass (`asyncify-imports@env.dw_input`) preserves
 the interpreter's C call stack while waiting for browser input. The browser

@@ -77,3 +77,7 @@ Escape leaves full screen. Menu controls use larger text and boxed How to play l
 The lower pane follows the original TI Adventure order, confirmed in JS99'er:
 current command prompt below the room divider, completed turns newest first
 below it, and earlier turns moving downward. Loading dialogue clears when play begins.
+
+The browser interpreter includes a narrow [clock correction](docs/CLOCK-FIX.md):
+night runs from 19:00 through 05:59, midnight wraps correctly, and SLEEP adds
+eight hours. Original adventure data and browser save layout are unchanged.
