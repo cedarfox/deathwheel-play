@@ -25,6 +25,9 @@ After Start, only the game and a small game menu/help bar fill the browser.
 save/restore and backup controls. **Page & credits** temporarily returns to
 the surrounding page without stopping the adventure; **Return to game**
 restores the game-only view. Display size can be reset to automatic.
+Automatic text is now 32 pixels on desktop, scaling down for narrow screens.
+The room/story divider has wider spacing. How to play requests a separate
+900×800 browser window; modified clicks retain normal browser link behavior.
 
 For a local copy, serve `web/` over HTTP using Python:
 

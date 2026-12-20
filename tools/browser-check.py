@@ -53,6 +53,8 @@ try:
         guide.close()
         command('Enter');command('N')
         check('original opening shuttle, west exit and watch','space shuttle' in page.locator('#room').inner_text().lower() and 'Digital watch' in page.locator('#room').inner_text())
+        check('desktop starts with larger 32-pixel text',page.locator('#screen').evaluate("e=>getComputedStyle(e).fontSize==='32px'"))
+        check('room and story have a clear separator and gap',page.locator('#room').evaluate("e=>parseFloat(getComputedStyle(e).borderBottomWidth)>=12 && parseFloat(getComputedStyle(e).marginBottom)>=8"))
         controls();page.locator('#textSize').focus();page.locator('#textSize').press('Home');page.locator('#textSize').press('ArrowRight')
         check('game menu adjusts text size',page.locator('#screen').evaluate("e=>getComputedStyle(e).fontSize==='15px'"))
         page.locator('#roomSize').focus();page.locator('#roomSize').press('End')
@@ -89,6 +91,7 @@ try:
         for width,height in [(1440,1000),(1280,720),(390,844)]:
             page.set_viewport_size({'width':width,'height':height});page.wait_for_timeout(80)
             check(f'no horizontal clipping at {width}x{height}',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+            check(f'latest story text stays visible after resizing to {width}',page.locator('#story').evaluate('e=>e.scrollHeight-e.scrollTop<=e.clientHeight+2'))
             page.screenshot(path=str(args.output/f'game-{width}.png'),full_page=True)
         page.locator('#showPage').click()
         check('page and credits remain accessible without ending game','Harry James Fox' in page.locator('#credits').inner_text() and '1985 Foxware' in page.locator('#credits').inner_text() and not page.locator('#command').is_disabled())

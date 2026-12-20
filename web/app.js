@@ -12,6 +12,7 @@ function fitTitle(){
   const pixels=Math.max(1,Math.floor(Math.min(width/(cols*advance),height/(lines.length*1.3))));
   span.style.fontSize=pixels+'px';
 }
+function fitDisplay(){fitTitle();if(!titleText)$('story').scrollTop=$('story').scrollHeight;}
 function showGameText(data){
   const title=!data.windows[1]&&/^====\[ Bunyon/.test(data.windows[0]);
   $('screen').dataset.title=String(title);$('room').textContent=data.windows[1].trim();
@@ -55,7 +56,7 @@ function start(){
       if(choices.length===10)choices.push('Escape');
       for(const key of choices){const b=document.createElement('button');b.textContent=key==='Escape'?'Esc — cancel':key;b.onclick=()=>submit(key);$('choices').append(b);}
     }
-    requestAnimationFrame(fitTitle);
+    requestAnimationFrame(fitDisplay);
     if(kind&&$('screen').dataset.title==='true')$('choices').firstElementChild?.focus({preventScroll:true});
     else if(kind)$('command').focus({preventScroll:true});else $('restart').focus({preventScroll:true});
   };
@@ -68,7 +69,8 @@ $('showPage').onclick=()=>{document.body.classList.remove('game-only');closeGame
 $('returnToGame').onclick=()=>{document.body.classList.add('game-only');closeGameMenu();window.scrollTo(0,0);};
 $('textSize').oninput=()=>{const size=Number($('textSize').value);$('screen').style.setProperty('--play-text-size',size+'px');$('textSizeValue').textContent=size+' px';};
 $('roomSize').oninput=()=>{const size=Number($('roomSize').value);$('screen').style.setProperty('--room-share',size+'%');$('roomSizeValue').textContent=size+'%';};
-$('resetDisplay').onclick=()=>{$('screen').style.removeProperty('--play-text-size');$('screen').style.removeProperty('--room-share');$('textSize').value='20';$('roomSize').value='35';$('textSizeValue').textContent='Automatic';$('roomSizeValue').textContent='Automatic';};
+$('resetDisplay').onclick=()=>{$('screen').style.removeProperty('--play-text-size');$('screen').style.removeProperty('--room-share');$('textSize').value='32';$('roomSize').value='35';$('textSizeValue').textContent='Automatic';$('roomSizeValue').textContent='Automatic';};
+for(const link of document.querySelectorAll('a[href="instructions.html"]'))link.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();window.open(link.href,'_blank','popup=yes,width=900,height=800,noopener,noreferrer');});
 $('restart').onclick=()=>{if(!running||confirm('Restart Death Wheel? Unsaved progress will be lost. Saved slots are kept.'))start();};
 $('save').onclick=()=>{closeGameMenu();submit('SAVE GAME');};
 $('commandForm').onsubmit=event=>{event.preventDefault();submit(kind===1?'Enter':$('command').value);};
@@ -97,6 +99,6 @@ $('import').onchange=async()=>{
     updateSaves([...existing.filter(s=>!used.has(s.slot)),...incoming]);start();notify('Save slots imported. Continue through the title screen, choose Y, then select your slot.');
   }catch(error){fail(error);}finally{$('import').value='';}
 };
-slots=readSaves()||[];buttons();$('textSizeValue').textContent='Automatic';
-new ResizeObserver(fitTitle).observe($('story'));
-document.fonts.ready.then(fitTitle);window.addEventListener('resize',fitTitle);
+slots=readSaves()||[];buttons();$('textSize').value='32';$('textSizeValue').textContent='Automatic';
+new ResizeObserver(fitDisplay).observe($('story'));
+document.fonts.ready.then(fitDisplay);window.addEventListener('resize',fitDisplay);

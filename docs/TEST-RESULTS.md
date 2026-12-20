@@ -84,3 +84,9 @@ credits remain accessible without stopping the interpreter. A small game
 menu provides save/restore, backups, full screen, adjustable text size and
 room/story proportions. Additional checks verify viewport fitting, menu
 adjustments, reset-to-automatic, and returning from credits to the game.
+
+Follow-up: default desktop text is 32 px (responsive on narrow screens),
+with a 12 px pane divider and 8 px gap. Instructions request a separate
+900×800 browser window. Display resizing keeps the newest story prompt in
+view; manual history scrolling remains available. Browser checks cover the
+larger default, pane spacing, separate instructions and latest-text position.
