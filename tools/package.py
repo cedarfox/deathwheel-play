@@ -16,7 +16,7 @@ for folder in ['source','tools','web','docs']:
         if not path.is_file() or any(p in ['__pycache__','.git','node_modules'] for p in path.parts):continue
         if path.suffix in ['.pyc','.wasm','.zip'] or path.name=='SHA256SUMS.txt':continue
         source_files.append(path)
-source_files.extend(root/name for name in ['README.md','BUILD.md','LICENSE.txt','.gitignore'])
+source_files.extend(root/name for name in ['README.md','BUILD.md','LICENSE.txt','.gitignore','.gitattributes'])
 with zipfile.ZipFile(web/'source.zip','w',zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(source_files):archive.write(path,'Death-Wheel-source/'+path.relative_to(root).as_posix())
 class Refs(HTMLParser):

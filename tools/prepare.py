@@ -4,7 +4,7 @@ import hashlib, shutil
 root=Path(__file__).resolve().parents[1]
 work=root.parent
 upstream=work/'bunyon-v05-upgrade/upstream'
-shutil.copytree(upstream,root/'source/upstream',dirs_exist_ok=True)
+shutil.copytree(upstream,root/'source/upstream',dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git'))
 shutil.copy(work/'bunyon-v05-upgrade/frontend/garglk/glk.h',root/'source/frontend/garglk/glk.h')
 game=work/'foxware-deathwheel/DeathWheel/game/DEATHWHEEL'
 assert hashlib.sha256(game.read_bytes()).hexdigest()=='5806710331461283dd7373994bbf7c9e19b37216e06276df7e80ecf839ee5563'
