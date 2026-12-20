@@ -12,17 +12,29 @@ function fitTitle(){
   const pixels=Math.max(1,Math.floor(Math.min(width/(cols*advance),height/(lines.length*1.3))));
   span.style.fontSize=pixels+'px';
 }
-function fitDisplay(){fitTitle();if(!titleText)$('story').scrollTop=$('story').scrollHeight;}
+function fitDisplay(){fitTitle();if(!titleText)$('story').scrollTop=0;}
+function tiHistory(raw,normalPrompt){
+  const chunks=raw.split(/(?=What shall I do\?)/i);
+  let opening=chunks.shift()||'';
+  // The TI clears its load/restore dialogue when the adventure begins.
+  if(/Reading DEATHWHEEL\.sav_\d/.test(opening))opening=opening.replace(/^[\s\S]*Reading DEATHWHEEL\.sav_\d[^\n]*\n/i,'');
+  else opening=opening.replace(/^[\s\S]*Want to restore a previously saved game, Y\/N\? N\s*/i,'');
+  if(normalPrompt&&/^What shall I do\?\s*$/i.test(chunks.at(-1)||''))chunks.pop();
+  return [...chunks.reverse().map(chunk=>chunk.trim()),opening.trim()].filter(Boolean).join('\n\n');
+}
 function showGameText(data){
   const title=!data.windows[1]&&/^====\[ Bunyon/.test(data.windows[0]);
   $('screen').dataset.title=String(title);$('room').textContent=data.windows[1].trim();
+  const gameplay=!!data.windows[1].trim()&&/What shall I do\?/i.test(data.windows[0]);
+  $('screen').dataset.gameplay=String(gameplay);
+  $('prompt').textContent=gameplay&&data.kind===2?'What shall I do?':'>';
   titleText='';
   if(title){
     // Bunyon's added banner/footer are credited below; display the original
     // game title's own lines and dot border without wrapping or scrolling.
     titleText=data.windows[0].replace(/^====\[ Bunyon[^\n]*\n/,'').replace(/^=+\[ PRESS ENTER \]=+\s*$/m,'').trimEnd();
     const span=document.createElement('span');span.textContent=titleText;$('story').replaceChildren(span);$('story').scrollTop=0;
-  }else{$('story').textContent=data.windows[0];$('story').scrollTop=$('story').scrollHeight;}
+  }else{$('story').textContent=gameplay?tiHistory(data.windows[0],data.kind===2):data.windows[0];$('story').scrollTop=0;}
 }
 function notify(text){$('status').textContent=text;}
 function fail(error){$('error').textContent=String(error.message||error);}

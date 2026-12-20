@@ -96,3 +96,8 @@ a prominent welcome-page link, and larger guide text (22 px desktop, 18 px mobil
 
 Display-mode follow-up: checked in-page startup, larger boxed How to play,
 mode switching, and Full screen before Start followed by a playable new adventure.
+
+TI lower-pane order: verified EXAMINE WATCH, W, EXAMINE LOCKER displays newest
+completed command first; current input sits between room and history. Startup
+restore instructions clear on entering play. Save/cancel/restore/import, resize,
+page/game-only and fullscreen-start checks remain covered.

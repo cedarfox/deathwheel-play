@@ -73,3 +73,7 @@ temporary browser profiles. See `docs/TEST-RESULTS.md` for actual tested scope.
 Display modes: In page keeps the surrounding page; Game only fills the browser
 content area. Full screen fills the display and starts the interpreter when needed.
 Escape leaves full screen. Menu controls use larger text and boxed How to play links.
+
+The lower pane follows the original TI Adventure order, confirmed in JS99'er:
+current command prompt below the room divider, completed turns newest first
+below it, and earlier turns moving downward. Loading dialogue clears when play begins.

@@ -60,3 +60,11 @@ a.file-button{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:650px){.toolbar,.game-only #gameBar{font-size:16px}.game-only #gameBar{gap:6px}.game-only #gameBar button,.game-only #gameBar .file-button{padding:7px 9px}.display-controls{font-size:16px}}
 
 .view-choice{display:inline-flex;align-items:center;gap:8px}#playView{font:inherit;color:inherit;background:#253b29;border:1px solid #668368;min-height:42px;padding:7px}
+
+/* TI Adventure: current prompt at the divider, older turns below it. */
+.screen[data-gameplay="true"] #room{order:0}
+.screen[data-gameplay="true"] #commandForm{order:1;border-top:0;flex-wrap:wrap}
+.screen[data-gameplay="true"] #prompt{flex:0 0 auto}
+.screen[data-gameplay="true"] #command{flex:1 1 120px;width:auto}
+.screen[data-gameplay="true"] #choices{order:2}
+.screen[data-gameplay="true"] #story{order:3}
