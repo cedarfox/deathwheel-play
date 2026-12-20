@@ -20,6 +20,11 @@ Wheel**, press Enter at the title screen, and answer N to start or Y to
 restore. **How to play** opens the command and save instructions separately,
 leaving the game running in its original tab. The large green game display
 uses a fixed-line TI title and Windows-style room/story panes during play.
+After Start, only the game and a small game menu/help bar fill the browser.
+**Game menu** provides text-size and room/story split sliders, full screen,
+save/restore and backup controls. **Page & credits** temporarily returns to
+the surrounding page without stopping the adventure; **Return to game**
+restores the game-only view. Display size can be reset to automatic.
 
 For a local copy, serve `web/` over HTTP using Python:
 

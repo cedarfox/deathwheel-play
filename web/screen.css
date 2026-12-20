@@ -3,8 +3,8 @@ main{display:block;max-width:1520px}
 .play{width:100%}
 .toolbar{margin:0 auto 12px}
 .monitor{width:100%;max-width:none;margin:0 auto;display:flex;height:clamp(400px,calc(100dvh - 205px),950px);border:2px solid #819181;border-radius:1px;padding:2px;box-shadow:none}
-.screen{width:100%;height:100%;min-width:0;min-height:0;font:700 clamp(16px,1.4vw,22px)/1.35 Consolas,'Courier New',monospace}
-#room{flex:0 0 auto;min-height:0;height:auto;max-height:45%;padding:12px 8px;border-bottom:4px solid #b5c1b5}
+.screen{width:100%;height:100%;min-width:0;min-height:0;font:700 var(--play-text-size,clamp(16px,1.4vw,22px))/1.35 Consolas,'Courier New',monospace}
+#room{flex:0 0 var(--room-share,auto);min-height:0;height:auto;max-height:var(--room-share,45%);padding:12px 8px;border-bottom:4px solid #b5c1b5}
 #story{flex:1 1 0;min-height:0;height:0}
 #commandForm,#choices{flex:0 0 auto}
 .screen[data-title="true"] #story{display:flex;align-items:center;justify-content:center;white-space:pre;overflow:hidden;padding:8px}
@@ -19,3 +19,22 @@ aside{display:block;margin:32px auto 0}
 .guide-page main{max-width:900px}
 .guide-page aside{margin-top:16px}
 @media(max-width:650px){.monitor{height:clamp(380px,calc(100dvh - 260px),650px)}.screen{font-size:16px}.guide-page main{padding:0 12px}.toolbar{gap:5px}}
+#gameBar,#returnToGame{display:none}
+.session-started #returnToGame{display:inline-block}
+.display-controls{display:flex;gap:18px;align-items:center;flex-wrap:wrap;width:100%;font-size:14px}
+.display-controls label{display:flex;align-items:center;gap:8px}
+.display-controls input{width:110px}
+body.game-only{height:100dvh;overflow:hidden}
+.game-only header,.game-only aside,.game-only footer,.game-only .extra-credits,.game-only .directions,.game-only #status{display:none}
+.game-only main{width:100%;max-width:none;height:100dvh;margin:0;padding:0}
+.game-only .play{height:100%;min-height:0;display:flex;flex-direction:column}
+.game-only #gameBar{display:flex;gap:14px;align-items:center;flex:0 0 auto;padding:3px 8px;font-size:13px}
+.game-only #gameBar button{padding:3px 8px}
+.game-only #gameControls{display:none}
+.game-only.controls-open #gameControls{display:flex;margin:0;padding:8px;flex:0 0 auto;max-height:35dvh;overflow:auto}
+.game-only #start{display:none}
+.game-only .monitor{flex:1 1 0;height:auto;min-height:0;width:100%;max-width:none;margin:0}
+.game-only #error{flex:0 0 auto;margin:0;padding:0 8px;font-size:13px}
+.game-only #error:empty{display:none}
+.game-only .screen{font-size:var(--play-text-size,clamp(16px,1.4vw,22px))}
+.game-only .monitor:fullscreen{height:100dvh;width:100vw;padding:0}

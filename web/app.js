@@ -38,6 +38,7 @@ function updateSaves(saved){
 }
 function start(){
   const saved=readSaves();if(saved===null)return;
+  document.body.classList.add('session-started','game-only');closeGameMenu();window.scrollTo(0,0);
   worker?.terminate();kind=0;running=true;$('error').textContent='';$('choices').replaceChildren();$('start').disabled=true;notify('Loading the built-in interpreter…');buttons();
   worker=new Worker('./engine-worker.js',{type:'module'});
   worker.onerror=error=>{running=false;kind=0;buttons();fail(error.message||'The interpreter could not start. Reload this page and try again.');$('start').disabled=false;};
@@ -61,8 +62,15 @@ function start(){
   worker.postMessage({type:'start',saves:saved});
 }
 $('start').onclick=start;
+function closeGameMenu(){document.body.classList.remove('controls-open');$('gameMenu').setAttribute('aria-expanded','false');}
+$('gameMenu').onclick=()=>{const open=document.body.classList.toggle('controls-open');$('gameMenu').setAttribute('aria-expanded',String(open));};
+$('showPage').onclick=()=>{document.body.classList.remove('game-only');closeGameMenu();};
+$('returnToGame').onclick=()=>{document.body.classList.add('game-only');closeGameMenu();window.scrollTo(0,0);};
+$('textSize').oninput=()=>{const size=Number($('textSize').value);$('screen').style.setProperty('--play-text-size',size+'px');$('textSizeValue').textContent=size+' px';};
+$('roomSize').oninput=()=>{const size=Number($('roomSize').value);$('screen').style.setProperty('--room-share',size+'%');$('roomSizeValue').textContent=size+'%';};
+$('resetDisplay').onclick=()=>{$('screen').style.removeProperty('--play-text-size');$('screen').style.removeProperty('--room-share');$('textSize').value='20';$('roomSize').value='35';$('textSizeValue').textContent='Automatic';$('roomSizeValue').textContent='Automatic';};
 $('restart').onclick=()=>{if(!running||confirm('Restart Death Wheel? Unsaved progress will be lost. Saved slots are kept.'))start();};
-$('save').onclick=()=>submit('SAVE GAME');
+$('save').onclick=()=>{closeGameMenu();submit('SAVE GAME');};
 $('commandForm').onsubmit=event=>{event.preventDefault();submit(kind===1?'Enter':$('command').value);};
 $('command').onkeydown=event=>{
   if(event.ctrlKey||event.altKey||event.metaKey||event.isComposing||event.repeat)return;
@@ -89,6 +97,6 @@ $('import').onchange=async()=>{
     updateSaves([...existing.filter(s=>!used.has(s.slot)),...incoming]);start();notify('Save slots imported. Continue through the title screen, choose Y, then select your slot.');
   }catch(error){fail(error);}finally{$('import').value='';}
 };
-slots=readSaves()||[];buttons();
+slots=readSaves()||[];buttons();$('textSizeValue').textContent='Automatic';
 new ResizeObserver(fitTitle).observe($('story'));
 document.fonts.ready.then(fitTitle);window.addEventListener('resize',fitTitle);

@@ -77,3 +77,10 @@ story panes, readable black monospace text, and command entry along the
 bottom. The TI pixel font remains on the original title screen. Three
 viewport title checks and a real separate-page link check extend the
 browser suite from 24 to 28 checks.
+
+Starting now opens a game-only browser view. Page headings, credits,
+direction buttons and the surrounding page are hidden while playing;
+credits remain accessible without stopping the interpreter. A small game
+menu provides save/restore, backups, full screen, adjustable text size and
+room/story proportions. Additional checks verify viewport fitting, menu
+adjustments, reset-to-automatic, and returning from credits to the game.
