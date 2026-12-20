@@ -105,3 +105,7 @@ page/game-only and fullscreen-start checks remain covered.
 Watch display follow-up: READ WATCH now renders hours/minutes as HH:MM,
 including leading zeroes, and separates a following event onto a new line.
 Only browser presentation changes; the original game data and clock are unchanged.
+
+Guide revision: retains eight-hour sleep and limited flashlight-charge warnings,
+keeps capsule-car guidance, and uses command lists without puzzle locations or
+solutions. Browser checks verify those conditions and fresh-copy help links.

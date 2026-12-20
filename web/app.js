@@ -90,7 +90,7 @@ $('returnToGame').onclick=()=>{$('playView').value='game';document.body.classLis
 $('textSize').oninput=()=>{const size=Number($('textSize').value);$('screen').style.setProperty('--play-text-size',size+'px');$('textSizeValue').textContent=size+' px';};
 $('roomSize').oninput=()=>{const size=Number($('roomSize').value);$('screen').style.setProperty('--room-share',size+'%');$('roomSizeValue').textContent=size+'%';};
 $('resetDisplay').onclick=()=>{$('screen').style.removeProperty('--play-text-size');$('screen').style.removeProperty('--room-share');$('textSize').value='32';$('roomSize').value='35';$('textSizeValue').textContent='Automatic';$('roomSizeValue').textContent='Automatic';};
-for(const link of document.querySelectorAll('a[href="instructions.html"]'))link.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();window.open(link.href,'_blank','popup=yes,width=900,height=800,noopener,noreferrer');});
+for(const link of document.querySelectorAll('a[href^="instructions.html"]'))link.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();const url=new URL(link.href);url.searchParams.set('refresh',String(Date.now()));window.open(url.href,'_blank','popup=yes,width=900,height=800,noopener,noreferrer');});
 $('restart').onclick=()=>{if(!running||confirm('Restart Death Wheel? Unsaved progress will be lost. Saved slots are kept.'))start();};
 $('save').onclick=()=>{closeGameMenu();submit('SAVE GAME');};
 $('commandForm').onsubmit=event=>{event.preventDefault();submit(kind===1?'Enter':$('command').value);};
