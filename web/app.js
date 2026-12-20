@@ -39,7 +39,7 @@ function updateSaves(saved){
 }
 function start(){
   const saved=readSaves();if(saved===null)return;
-  document.body.classList.add('session-started','game-only');closeGameMenu();window.scrollTo(0,0);
+  document.body.classList.add('session-started');document.body.classList.toggle('game-only',$('playView').value==='game');closeGameMenu();window.scrollTo(0,0);
   worker?.terminate();kind=0;running=true;$('error').textContent='';$('choices').replaceChildren();$('start').disabled=true;notify('Loading the built-in interpreter…');buttons();
   worker=new Worker('./engine-worker.js',{type:'module'});
   worker.onerror=error=>{running=false;kind=0;buttons();fail(error.message||'The interpreter could not start. Reload this page and try again.');$('start').disabled=false;};
@@ -65,8 +65,9 @@ function start(){
 $('start').onclick=start;
 function closeGameMenu(){document.body.classList.remove('controls-open');$('gameMenu').setAttribute('aria-expanded','false');}
 $('gameMenu').onclick=()=>{const open=document.body.classList.toggle('controls-open');$('gameMenu').setAttribute('aria-expanded',String(open));};
-$('showPage').onclick=()=>{document.body.classList.remove('game-only');closeGameMenu();};
-$('returnToGame').onclick=()=>{document.body.classList.add('game-only');closeGameMenu();window.scrollTo(0,0);};
+$('playView').onchange=()=>{document.body.classList.toggle('game-only',$('playView').value==='game');closeGameMenu();requestAnimationFrame(fitDisplay);};
+$('showPage').onclick=()=>{$('playView').value='page';document.body.classList.remove('game-only');closeGameMenu();};
+$('returnToGame').onclick=()=>{$('playView').value='game';document.body.classList.add('game-only');closeGameMenu();window.scrollTo(0,0);};
 $('textSize').oninput=()=>{const size=Number($('textSize').value);$('screen').style.setProperty('--play-text-size',size+'px');$('textSizeValue').textContent=size+' px';};
 $('roomSize').oninput=()=>{const size=Number($('roomSize').value);$('screen').style.setProperty('--room-share',size+'%');$('roomSizeValue').textContent=size+'%';};
 $('resetDisplay').onclick=()=>{$('screen').style.removeProperty('--play-text-size');$('screen').style.removeProperty('--room-share');$('textSize').value='32';$('roomSize').value='35';$('textSizeValue').textContent='Automatic';$('roomSizeValue').textContent='Automatic';};
@@ -81,7 +82,7 @@ $('command').onkeydown=event=>{
 };
 document.addEventListener('keydown',event=>{if(!event.defaultPrevented&&!event.repeat&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&!event.isComposing&&kind===1&&$('screen').dataset.title==='true'&&event.key==='Enter'){event.preventDefault();submit('Enter');}});
 document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>submit(b.dataset.command));
-$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('monitor').requestFullscreen();}catch(error){fail('Full screen is unavailable. Use your browser’s full-screen option.');}};
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else {if(!worker)start();await $('monitor').requestFullscreen();}}catch(error){fail('Full screen is unavailable. Use your browser’s full-screen option.');}};
 $('export').onclick=()=>{
   const data={format:'foxware.deathwheel.saves',version:1,game:'5806710331461283dd7373994bbf7c9e19b37216e06276df7e80ecf839ee5563',slots};
   const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.href=url;link.download='Death-Wheel-save-slots.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

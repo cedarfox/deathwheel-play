@@ -69,3 +69,7 @@ magazine scans or TI system/cartridge ROMs are included or relicensed.
 [BUILD.md](BUILD.md) documents matching source and build requirements.
 Playwright is an optional test dependency only. Test tools run against
 temporary browser profiles. See `docs/TEST-RESULTS.md` for actual tested scope.
+
+Display modes: In page keeps the surrounding page; Game only fills the browser
+content area. Full screen fills the display and starts the interpreter when needed.
+Escape leaves full screen. Menu controls use larger text and boxed How to play links.

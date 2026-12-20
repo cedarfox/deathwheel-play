@@ -93,3 +93,6 @@ larger default, pane spacing, separate instructions and latest-text position.
 
 Instructions follow-up: added a separate-window Instructions link inside Game menu,
 a prominent welcome-page link, and larger guide text (22 px desktop, 18 px mobile).
+
+Display-mode follow-up: checked in-page startup, larger boxed How to play,
+mode switching, and Full screen before Start followed by a playable new adventure.

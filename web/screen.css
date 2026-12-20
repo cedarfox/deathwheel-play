@@ -49,3 +49,14 @@ header .instructions-link{font-size:22px;font-weight:700}
 .guide-page .note{font-size:18px}
 .guide-page .examples{line-height:1.7;padding:18px}
 @media(max-width:650px){.guide-page aside{font-size:18px}.guide-page h2{font-size:24px}.guide-page h3{font-size:21px}.guide-page .note{font-size:16px}}
+
+/* Larger boxed controls retain the green monitor theme. */
+.toolbar{font-size:18px}
+button,.file-button{min-height:42px;padding:9px 14px}
+a.file-button{display:inline-flex;align-items:center;text-decoration:none}
+.game-only #gameBar{font-size:18px;gap:10px;padding:5px 8px;flex-wrap:wrap}
+.game-only #gameBar button,.game-only #gameBar .file-button{padding:8px 12px;min-height:42px}
+.display-controls{font-size:17px}
+@media(max-width:650px){.toolbar,.game-only #gameBar{font-size:16px}.game-only #gameBar{gap:6px}.game-only #gameBar button,.game-only #gameBar .file-button{padding:7px 9px}.display-controls{font-size:16px}}
+
+.view-choice{display:inline-flex;align-items:center;gap:8px}#playView{font:inherit;color:inherit;background:#253b29;border:1px solid #668368;min-height:42px;padding:7px}
