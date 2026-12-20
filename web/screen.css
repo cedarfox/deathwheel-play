@@ -38,3 +38,14 @@ body.game-only{height:100dvh;overflow:hidden}
 .game-only #error:empty{display:none}
 .game-only .screen{font-size:var(--play-text-size,clamp(20px,2.5vw,32px))}
 .game-only .monitor:fullscreen{height:100dvh;width:100vw;padding:0}
+
+/* Readable instructions, both from the welcome page and the game menu. */
+header .instructions-link{font-size:22px;font-weight:700}
+.guide-page main{max-width:960px}
+.guide-page aside{font-size:22px;line-height:1.65}
+.guide-page h2{font-size:28px}
+.guide-page h3{font-size:24px;margin:28px 0 14px}
+.guide-page p{margin-bottom:22px}
+.guide-page .note{font-size:18px}
+.guide-page .examples{line-height:1.7;padding:18px}
+@media(max-width:650px){.guide-page aside{font-size:18px}.guide-page h2{font-size:24px}.guide-page h3{font-size:21px}.guide-page .note{font-size:16px}}

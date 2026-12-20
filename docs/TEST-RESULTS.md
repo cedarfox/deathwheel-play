@@ -90,3 +90,6 @@ with a 12 px pane divider and 8 px gap. Instructions request a separate
 900×800 browser window. Display resizing keeps the newest story prompt in
 view; manual history scrolling remains available. Browser checks cover the
 larger default, pane spacing, separate instructions and latest-text position.
+
+Instructions follow-up: added a separate-window Instructions link inside Game menu,
+a prominent welcome-page link, and larger guide text (22 px desktop, 18 px mobile).
