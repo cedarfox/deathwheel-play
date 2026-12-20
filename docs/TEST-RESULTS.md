@@ -62,3 +62,18 @@ viewport was tested in desktop browsers; physical mobile devices and Safari
 were not tested. Saved slots belong to a browser/site origin; native Windows
 save files are not compatible with the WebAssembly C structure layout.
 Public HTTPS checks are performed separately after publication.
+
+## Display follow-up
+
+The title retains the original fixed-width lines and dotted border. Its
+font fits the available green display without wrapping or title scrolling.
+Bunyon's extra banner/footer are omitted from the visual title only; all
+interpreter credit remains visible in the site's credits and notices.
+The original adventure data and WebAssembly engine are unchanged.
+
+How to play opens a separate instructions page, preserving the game tab.
+The monitor uses the Windows build as its layout reference: broad room and
+story panes, readable black monospace text, and command entry along the
+bottom. The TI pixel font remains on the original title screen. Three
+viewport title checks and a real separate-page link check extend the
+browser suite from 24 to 28 checks.

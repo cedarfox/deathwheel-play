@@ -36,6 +36,17 @@ try:
             wait()
         page.goto(args.url);page.locator('#start').click();wait()
         check('original title and 1985 Foxware credit run in WebAssembly','Adventure #3 by Foxware @1985' in page.locator('#story').inner_text())
+        for width,height in [(1440,1000),(1280,720),(390,844)]:
+            page.set_viewport_size({'width':width,'height':height})
+            page.wait_for_function("()=>{const p=document.querySelector('#story'),s=p.firstElementChild;return document.querySelector('#screen').dataset.title==='true' && s && parseFloat(s.style.fontSize)>0 && p.scrollHeight<=p.clientHeight+1 && p.scrollWidth<=p.clientWidth+1}")
+            check(f'original title fits without wrapping or scrolling at {width}x{height}',page.locator('#story span').evaluate("e=>getComputedStyle(e).whiteSpace==='pre'"))
+            page.screenshot(path=str(args.output/f'title-{width}.png'),full_page=True)
+        page.set_viewport_size({'width':1440,'height':1000})
+        before_url=page.url
+        with context.expect_page() as opened:page.get_by_role('link',name='How to play',exact=True).click()
+        guide=opened.value;guide.wait_for_load_state()
+        check('How to play opens separately and leaves title intact',guide.locator('#instructions').count()==1 and page.url==before_url and page.locator('#screen').get_attribute('data-title')=='true')
+        guide.close()
         command('Enter');command('N')
         check('original opening shuttle, west exit and watch','space shuttle' in page.locator('#room').inner_text().lower() and 'Digital watch' in page.locator('#room').inner_text())
         command('TAKE BRIEFCASE');command('OPEN BRIEFCASE');command('W');command('W');command('GO DESK');command('CLOSE BRIEFCASE');command('TAKE BADGE')
@@ -67,7 +78,7 @@ try:
             page.set_viewport_size({'width':width,'height':height});page.wait_for_timeout(80)
             check(f'no horizontal clipping at {width}x{height}',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
             page.screenshot(path=str(args.output/f'game-{width}.png'),full_page=True)
-        check('instructions and author copyright are visible','Harry James Fox' in page.locator('#credits').inner_text() and '1985 Foxware' in page.locator('#credits').inner_text())
+        check('author copyright remains visible','Harry James Fox' in page.locator('#credits').inner_text() and '1985 Foxware' in page.locator('#credits').inner_text())
         check('historical review link identifies PDF page 6',page.locator('a[href*="MAR-APR.pdf#page=6"]').count()==1)
         for url in ['bunyon.wasm','game/DEATHWHEEL','source.zip','vendor/BUNYON-GPL-3.0.txt','vendor/ti-font/ti99.ttf','GAME-LICENSE.txt','THIRD-PARTY-NOTICES.txt']:
             response=context.request.get(args.url+url);check('published asset: '+url,response.ok)

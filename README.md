@@ -17,7 +17,9 @@ interpreter rather than a complete TI hardware emulator.
 
 The site is published from `web/` using GitHub Pages. Click **Start Death
 Wheel**, press Enter at the title screen, and answer N to start or Y to
-restore. Full command and save instructions are on the page.
+restore. **How to play** opens the command and save instructions separately,
+leaving the game running in its original tab. The large green game display
+uses a fixed-line TI title and Windows-style room/story panes during play.
 
 For a local copy, serve `web/` over HTTP using Python:
 

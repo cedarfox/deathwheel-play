@@ -1,0 +1,21 @@
+/* Original fixed-line title in a larger green monitor. GPL-3.0-only. */
+main{display:block;max-width:1520px}
+.play{width:100%}
+.toolbar{margin:0 auto 12px}
+.monitor{width:100%;max-width:none;margin:0 auto;display:flex;height:clamp(400px,calc(100dvh - 205px),950px);border:2px solid #819181;border-radius:1px;padding:2px;box-shadow:none}
+.screen{width:100%;height:100%;min-width:0;min-height:0;font:700 clamp(16px,1.4vw,22px)/1.35 Consolas,'Courier New',monospace}
+#room{flex:0 0 auto;min-height:0;height:auto;max-height:45%;padding:12px 8px;border-bottom:4px solid #b5c1b5}
+#story{flex:1 1 0;min-height:0;height:0}
+#commandForm,#choices{flex:0 0 auto}
+.screen[data-title="true"] #story{display:flex;align-items:center;justify-content:center;white-space:pre;overflow:hidden;padding:8px}
+.screen[data-title="true"] #story span{display:block;flex:none;white-space:pre;overflow-wrap:normal;font-family:TI99,monospace;font-weight:400;line-height:1.3}
+.screen[data-title="true"] #commandForm{display:none}
+.screen[data-title="true"] #choices{justify-content:center}
+aside{display:block;margin:32px auto 0}
+#credits{margin-bottom:0}
+#status,#error,.directions{margin-left:auto;margin-right:auto}
+.monitor:fullscreen{width:100%;max-width:none;height:100%;padding:3vh 5vw}
+.monitor:fullscreen .screen{width:100%;height:100%}
+.guide-page main{max-width:900px}
+.guide-page aside{margin-top:16px}
+@media(max-width:650px){.monitor{height:clamp(380px,calc(100dvh - 260px),650px)}.screen{font-size:16px}.guide-page main{padding:0 12px}.toolbar{gap:5px}}

@@ -1,6 +1,28 @@
 /* Foxware browser frontend, December 2026. SPDX-License-Identifier: GPL-3.0-only */
 const $=id=>document.getElementById(id),STORE='foxware.deathwheel.browser.v1.saves';
 let worker,kind=0,running=false,saveSize=0,slots=[],history=[],historyIndex=0;
+let titleText='';
+function fitTitle(){
+  if(!titleText)return;
+  const story=$('story'),span=story.firstElementChild;if(!span)return;
+  const lines=titleText.split('\n'),cols=Math.max(...lines.map(line=>line.length));
+  const probe=document.createElement('canvas').getContext('2d');probe.font='100px TI99';
+  const advance=probe.measureText('M').width/100;
+  const width=story.clientWidth-16,height=story.clientHeight-16;
+  const pixels=Math.max(1,Math.floor(Math.min(width/(cols*advance),height/(lines.length*1.3))));
+  span.style.fontSize=pixels+'px';
+}
+function showGameText(data){
+  const title=!data.windows[1]&&/^====\[ Bunyon/.test(data.windows[0]);
+  $('screen').dataset.title=String(title);$('room').textContent=data.windows[1].trim();
+  titleText='';
+  if(title){
+    // Bunyon's added banner/footer are credited below; display the original
+    // game title's own lines and dot border without wrapping or scrolling.
+    titleText=data.windows[0].replace(/^====\[ Bunyon[^\n]*\n/,'').replace(/^=+\[ PRESS ENTER \]=+\s*$/m,'').trimEnd();
+    const span=document.createElement('span');span.textContent=titleText;$('story').replaceChildren(span);$('story').scrollTop=0;
+  }else{$('story').textContent=data.windows[0];$('story').scrollTop=$('story').scrollHeight;}
+}
 function notify(text){$('status').textContent=text;}
 function fail(error){$('error').textContent=String(error.message||error);}
 function readSaves(){try{const data=JSON.parse(localStorage.getItem(STORE)||'[]'),used=new Set();if(!Array.isArray(data)||data.length>10)throw Error('Invalid save list');for(const s of data){if(!Number.isInteger(s.slot)||s.slot<0||s.slot>9||used.has(s.slot)||!Array.isArray(s.bytes)||!s.bytes.length||s.bytes.length>4096||s.bytes.some(n=>!Number.isInteger(n)||n<0||n>255))throw Error('Invalid saved slot');used.add(s.slot);}return data;}catch(error){fail('Saved slots could not be read. Existing storage has not been changed. Back up browser data before proceeding.');return null;}}
@@ -22,7 +44,7 @@ function start(){
   worker.onmessage=({data})=>{
     if(data.type==='error'){kind=0;running=false;buttons();fail(data.message);$('start').disabled=false;return;}
     if(!['prompt','ended'].includes(data.type))return;
-    $('room').textContent=data.windows[1];$('story').textContent=data.windows[0];$('story').scrollTop=$('story').scrollHeight;
+    showGameText(data);
     if(data.saveSize)saveSize=data.saveSize;updateSaves(data.saves);
     kind=data.type==='prompt'?data.kind:0;running=data.type==='prompt';$('choices').replaceChildren();buttons();
     notify(kind===1?'Press a key or use a prompt button.':kind===2?'Type a command and press Enter.':'The interpreter has stopped. Use Restart / Restore to play again.');
@@ -32,7 +54,9 @@ function start(){
       if(choices.length===10)choices.push('Escape');
       for(const key of choices){const b=document.createElement('button');b.textContent=key==='Escape'?'Esc — cancel':key;b.onclick=()=>submit(key);$('choices').append(b);}
     }
-    if(kind)$('command').focus({preventScroll:true});else $('restart').focus({preventScroll:true});
+    requestAnimationFrame(fitTitle);
+    if(kind&&$('screen').dataset.title==='true')$('choices').firstElementChild?.focus({preventScroll:true});
+    else if(kind)$('command').focus({preventScroll:true});else $('restart').focus({preventScroll:true});
   };
   worker.postMessage({type:'start',saves:saved});
 }
@@ -45,6 +69,7 @@ $('command').onkeydown=event=>{
   if(kind===1&&(event.key.length===1||['Enter','Escape'].includes(event.key))){event.preventDefault();submit(event.key);return;}
   if(kind===2&&['ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();historyIndex=Math.max(0,Math.min(history.length,historyIndex+(event.key==='ArrowUp'?-1:1)));$('command').value=history[historyIndex]||'';}
 };
+document.addEventListener('keydown',event=>{if(!event.defaultPrevented&&!event.repeat&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&!event.isComposing&&kind===1&&$('screen').dataset.title==='true'&&event.key==='Enter'){event.preventDefault();submit('Enter');}});
 document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>submit(b.dataset.command));
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('monitor').requestFullscreen();}catch(error){fail('Full screen is unavailable. Use your browser’s full-screen option.');}};
 $('export').onclick=()=>{
@@ -65,3 +90,5 @@ $('import').onchange=async()=>{
   }catch(error){fail(error);}finally{$('import').value='';}
 };
 slots=readSaves()||[];buttons();
+new ResizeObserver(fitTitle).observe($('story'));
+document.fonts.ready.then(fitTitle);window.addEventListener('resize',fitTitle);
