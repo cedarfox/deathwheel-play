@@ -1,0 +1,16 @@
+/* Scoped local-data dialogs; BBS controls, explicit destructive actions. */
+.game-data-dialog{--data-bg:#0c141b;--data-ink:#d2e0e5;--data-head:#174b7b;--data-line:#718b98;--data-accent:#a0e6f2;color:var(--data-ink);background:var(--data-bg);border:2px solid var(--data-line);padding:0;width:min(780px,94vw);max-height:90svh;font:16px/1.6 Consolas,'Courier New',monospace;box-shadow:0 20px 80px #0009}
+.game-data-dialog[data-theme="deathwheel"]{--data-bg:#172019;--data-ink:#d5e2d4;--data-head:#253b29;--data-line:#668368;--data-accent:#a5e8a5}
+.game-data-dialog::backdrop{background:#000b}.game-data-dialog *{box-sizing:border-box;font-family:inherit}
+.game-data-heading{position:sticky;top:0;background:var(--data-head);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--data-line)}
+.game-data-dialog h2{margin:0;color:var(--data-ink);font-size:18px;letter-spacing:0}.game-data-dialog h3{font-size:16px;color:var(--data-accent);margin:20px 0 10px}
+.game-data-body{padding:18px 22px}.game-data-body p{margin:0 0 14px}.game-data-warning{color:#ffad9f;font-weight:bold}
+.game-data-dialog button{font:inherit;color:var(--data-ink);background:transparent;border:1px solid var(--data-line);padding:9px 12px;cursor:pointer;min-height:44px;text-align:left}
+.game-data-dialog button:hover{background:#ffffff12}.game-data-dialog button:disabled{opacity:.45;cursor:default}
+.game-data-dialog button:focus-visible,.game-data-dialog input:focus-visible{outline:2px solid #edce85;outline-offset:3px}
+.game-data-backups,.game-data-actions{display:flex;flex-wrap:wrap;gap:10px}.game-data-backups{flex-direction:column;align-items:flex-start}
+.game-data-dialog .game-data-danger{color:#ff8585;border-color:#a95858}.game-data-dialog .game-data-ack{display:flex;gap:10px;align-items:flex-start;margin:12px 0 18px}.game-data-ack input{margin-top:6px;flex:0 0 auto;width:18px;height:18px}
+.game-data-status{color:var(--data-accent);margin-top:16px!important;overflow-wrap:anywhere}.local-data-action{color:#ff8585!important;border:1px solid #a95858!important}
+@media(max-width:500px){.game-data-body{padding:15px}.game-data-heading{padding:10px}.game-data-dialog{font-size:15px}.game-data-dialog h2{font-size:16px}.game-data-actions{flex-direction:column}.game-data-dialog button{max-width:100%;overflow-wrap:anywhere}}
+
+button.local-data-action{font:inherit;background:transparent;min-height:44px;padding:9px 12px;cursor:pointer}

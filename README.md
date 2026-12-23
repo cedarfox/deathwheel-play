@@ -81,3 +81,6 @@ below it, and earlier turns moving downward. Loading dialogue clears when play b
 The browser interpreter includes a narrow [clock correction](docs/CLOCK-FIX.md):
 night runs from 19:00 through 05:59, midnight wraps correctly, and SLEEP adds
 eight hours. Original adventure data and browser save layout are unchanged.
+
+
+Game menu provides separate red controls to clear Death Wheel data while keeping numbered saves, or delete numbered saves. Both require backup downloads and explicit confirmation. Save the current adventure into a numbered slot first if desired. MythLegend and downloaded files are preserved.
