@@ -27,7 +27,7 @@ class Refs(HTMLParser):
             if link.scheme or link.netloc or not link.path:continue
             assert not link.path.startswith('/'),value
             assert (web/unquote(link.path)).is_file(),value
-Refs().feed((web/'index.html').read_text(encoding='utf-8'))
+for page in web.glob('*.html'):Refs().feed(page.read_text(encoding='utf-8'))
 manifest=''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(web).as_posix()+'\n' for p in sorted(web.rglob('*')) if p.is_file() and p.name!='SHA256SUMS.txt')
 (web/'SHA256SUMS.txt').write_text(manifest,encoding='utf-8')
 output=root.parents[1]/'outputs/Death-Wheel-Browser.zip'

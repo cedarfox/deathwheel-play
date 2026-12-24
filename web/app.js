@@ -122,7 +122,3 @@ $('import').onchange=async()=>{
 slots=readSaves()||[];buttons();$('textSize').value='32';$('textSizeValue').textContent='Automatic';
 new ResizeObserver(fitDisplay).observe($('story'));
 document.fonts.ready.then(fitDisplay);window.addEventListener('resize',fitDisplay);
-
-function clearLocalData(action){FoxwareLocalData.open(action,{beforeClear:()=>{if(worker){worker.onmessage=null;worker.onerror=null;worker.terminate();worker=null;}running=false;kind=0;},afterClear:()=>location.reload()});}
-$('clearOtherData').onclick=()=>clearLocalData('deathwheel-other');
-$('deleteSaveData').onclick=()=>clearLocalData('deathwheel-saves');

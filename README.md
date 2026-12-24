@@ -83,4 +83,6 @@ night runs from 19:00 through 05:59, midnight wraps correctly, and SLEEP adds
 eight hours. Original adventure data and browser save layout are unchanged.
 
 
-Game menu provides separate red controls to clear Death Wheel data while keeping numbered saves, or delete numbered saves. Both require backup downloads and explicit confirmation. Save the current adventure into a numbered slot first if desired. MythLegend and downloaded files are preserved.
+The initial entry page provides separate red controls to clear Death Wheel data while keeping numbered saves, or delete numbered saves. Both require backup downloads and explicit confirmation. Save the current adventure into a numbered slot first if desired. MythLegend and downloaded files are preserved.
+
+The entry page links to the MythLegend edition selector. Game controls are on game.html; data controls remain on the entry page only.

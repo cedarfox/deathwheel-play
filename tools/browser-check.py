@@ -3,6 +3,7 @@ from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 import argparse,json,sys,threading
+from urllib.parse import urljoin
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument('--browser',required=True);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--url')
 args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
@@ -18,7 +19,8 @@ server=None
 if not args.url:
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    args.url=f'http://127.0.0.1:{server.server_port}/web/'
+    args.url=f'http://127.0.0.1:{server.server_port}/web/game.html'
+if args.url.endswith('/'):args.url+='game.html'
 STORE='foxware.deathwheel.browser.v1.saves'
 try:
     with sync_playwright() as pw:
@@ -126,7 +128,7 @@ try:
         check('return to game restores game-only layout',page.locator('#credits').is_hidden() and not page.locator('#command').is_disabled())
         check('historical review link identifies PDF page 6',page.locator('a[href*="MAR-APR.pdf#page=6"]').count()==1)
         for url in ['bunyon.wasm','game/DEATHWHEEL','source.zip','vendor/BUNYON-GPL-3.0.txt','vendor/ti-font/ti99.ttf','GAME-LICENSE.txt','THIRD-PARTY-NOTICES.txt']:
-            response=context.request.get(args.url+url);check('published asset: '+url,response.ok)
+            response=context.request.get(urljoin(args.url,url));check('published asset: '+url,response.ok)
         fullscreen_page=context.new_page();fullscreen_page.goto(args.url)
         fullscreen_page.locator('#fullscreen').click()
         fullscreen_page.wait_for_function("document.fullscreenElement && document.querySelector('#screen').dataset.title==='true'")
